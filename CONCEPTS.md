@@ -22,3 +22,12 @@ An unreviewed proposed person appearance that still requires source-based assess
 
 ### Restricted appearance
 A person appearance that may only appear publicly as a short crop or reading, because its birth year is after 1920 or cannot be placed at 1920 or earlier. Its counterpart is an open appearance.
+
+### Fact kind
+The controlled category of a recorded fact about a person appearance, such as own birth, death, burial or office, chosen from a bounded list in book configuration. It sits beside the free-form label a reader originally gave the fact, which is kept unchanged. The kind comes from that label first; where one label was used for several kinds, a rule on the printed quote settles it (大卒 is education even under a death label).
+
+### Working edition
+A complete build of the database kept under the work directory for review and measurement. It carries its own receipt and verification result but does not replace the published edition until the project decides to release it.
+
+### Published edition
+The one packaged build of the database that readers and the public export rely on, with its fingerprints recorded beside it. It changes only through a deliberate release, never through a working rebuild.

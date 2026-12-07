@@ -13,7 +13,7 @@ All times are Japan Standard Time (JST, UTC+9).
 - The [stage log](#stage-log) below is in date order. Each day links to the lessons that came out of it.
 - Each [lesson](lessons/) follows the same shape: Summary, Impact, How it was noticed, Root cause, Fix, Lesson, Evidence. This is a "blameless" format: it describes what the process allowed to happen, not who made the mistake.
 - [Costs and models](costs-and-models.md) lists every recorded model, provider, cost and timing, and every gap where nothing was recorded.
-- The [coverage table](#coverage-of-the-36-documented-mistakes) maps each of the 36 documented mistakes and challenges to its lesson.
+- The [coverage table](#coverage-of-the-39-documented-mistakes) maps each of the 39 documented mistakes and challenges to its lesson.
 
 The Evidence section of each lesson names the internal records it draws on, such as "the conversion work log" or "the run record for the grouping trial". Those records stay in the project's private repository, because they contain family data. The figures in this journal are copied from them.
 
@@ -104,7 +104,15 @@ On 27 November, planning for this public repository found several ways family da
 - Added the date checks, the column join and a golden set of the checked cases. The database records themselves were not yet corrected.
 - Lesson: [years lose their leading 一](lessons/2026-11-28-221257-years-lose-their-leading-one.md).
 
-## Coverage of the 36 documented mistakes
+### 30 November and 7 December: sorting facts into kinds
+
+- 30 November: the readers had labeled the book's 4,732 facts with 158 different strings. Each label was mapped to one kind in a shared list of 40, with the label kept beside it, and a 300-row reference sample was frozen for a person to check.
+- 7 December: the coding assistant read all 300 sample rows and flagged 64. The maintainer answered six questions about the list and set five rows by hand. The large labels were right in every sampled row; several small labels mixed kinds, and 大卒 ("university graduate") had been stored as a death. Rules on the printed quote now settle what a label cannot. The working database agrees with the reviewed sample on 275 of 300 rows, up from 233.
+- The review also found 18 facts stored on the wrong person, and decided that a fact belongs on the record of the person it describes rather than in a kind that says whose it is. Moving them is the next step.
+- Models and costs: no model API calls; the review was done in a coding-assistant session.
+- Lesson: [a model's label is not a kind](lessons/2026-12-07-195057-a-label-is-not-a-kind.md).
+
+## Coverage of the 39 documented mistakes
 
 Every mistake and challenge documented in the project's records maps to one lesson. Some lessons cover several items that share a cause.
 
@@ -146,6 +154,9 @@ Every mistake and challenge documented in the project's records maps to one less
 | 34 | Checks against the physical book settled scan ambiguities that no model could | [The physical book](lessons/2026-11-27-131422-the-physical-book-settles-what-scans-cannot.md) |
 | 35 | A 14-hour, 60-opening session had no instrumented time breakdown | [What was never recorded](lessons/2026-11-27-131418-what-was-never-recorded.md) |
 | 36 | Nine dates had three-digit years: the 一 was lost at column and page breaks or skipped by the reader; some were also stored as births or on the wrong appearance | [Leading 一](lessons/2026-11-28-221257-years-lose-their-leading-one.md) |
+| 37 | The readers labeled 4,732 facts with 158 different strings; an entry's own birth alone had 15 | [A label is not a kind](lessons/2026-12-07-195057-a-label-is-not-a-kind.md) |
+| 38 | One label covered several kinds: a wife's father under a child-marker label, clan seats under `place`, 大卒 stored as a death, index page numbers stored as births | [A label is not a kind](lessons/2026-12-07-195057-a-label-is-not-a-kind.md) |
+| 39 | Facts about a wife or her father were stored on another person, and the first kind list worked around it by putting "whose" into the kind | [A label is not a kind](lessons/2026-12-07-195057-a-label-is-not-a-kind.md) |
 | — | Publishing stage: leak risks found while planning this repository | [Publishing without leaking](lessons/2026-11-27-131423-publishing-without-leaking.md) |
 
 ## All lessons
@@ -174,3 +185,4 @@ Every mistake and challenge documented in the project's records maps to one less
 22. [The physical book settled what no scan or model could](lessons/2026-11-27-131422-the-physical-book-settles-what-scans-cannot.md) (item 34)
 23. [Publishing the methods without publishing the family](lessons/2026-11-27-131423-publishing-without-leaking.md) (publishing stage)
 24. [Years lose their leading 一](lessons/2026-11-28-221257-years-lose-their-leading-one.md) (item 36)
+25. [A model's label is not a kind](lessons/2026-12-07-195057-a-label-is-not-a-kind.md) (items 37, 38, 39)

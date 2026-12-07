@@ -1,9 +1,9 @@
 {
-  "source_revision": "4a008a8772875bae4aebdbafe97db55158c112ab",
-  "exported_at": "2026-11-28T22:16:54+09:00",
-  "manifest_sha256": "32c06f11daea8d8862fdd4873529401bd16756dc6f00a8ada4ab1c6c99dd1816",
+  "source_revision": "07624c26bcb25d9dc115a4af074df191b420edac",
+  "exported_at": "2026-12-07T19:52:47+09:00",
+  "manifest_sha256": "08ac469927529d82f54dec53cca9faa836c03bfe748344b0f9e9063cb83b6dc8",
   "stage": 1,
-  "file_count": 56,
+  "file_count": 57,
   "files": [
     {
       "path": "AGENTS.md",
@@ -14,8 +14,8 @@
     {
       "path": "CONCEPTS.md",
       "mode": "copy",
-      "sha256": "9262f375e2f09524e4a90faacd3bd4fc56b03383fceb0637a218db6afc4e9230",
-      "bytes": 1199
+      "sha256": "f35def8b08ea4ebfeb90ee8970b51f18628d85ba1b907fe0a4df5d1e17ed2775",
+      "bytes": 2116
     },
     {
       "path": "LICENSE",
@@ -128,8 +128,8 @@
     {
       "path": "journal/README.md",
       "mode": "edition",
-      "sha256": "4069ec3a76a248b705b93f85654334d56dfcaa560cdb78e739d4b1bb60fbdc9d",
-      "bytes": 22139
+      "sha256": "55dad6903a631ab5752a8b38dd7901a8224316f05d4ee87d0dbf7ca6766078e4",
+      "bytes": 24050
     },
     {
       "path": "journal/costs-and-models.md",
@@ -280,6 +280,12 @@
       "mode": "edition",
       "sha256": "653d30d8dafb07434d00b4a3fbc64429be95d3171eb444697b377219383e8000",
       "bytes": 7274
+    },
+    {
+      "path": "journal/lessons/2026-12-07-195057-a-label-is-not-a-kind.md",
+      "mode": "edition",
+      "sha256": "f24b5a9ad7bd8184ee356668706292c482e1237a119cc5dcab7173eb892c1305",
+      "bytes": 9328
     },
     {
       "path": "research/hojok-samples/imsil-1792-park-seong-hyeop.jpg",
