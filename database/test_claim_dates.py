@@ -1,11 +1,35 @@
 import unittest
-from claim_dates import check_date, ganji, recorded_date
+from claim_dates import check_date, era_ganji_year, ganji, parse_date_fields, recorded_date
 class DatePrecisionTests(unittest.TestCase):
     def test_only_complete_components(self):
         self.assertEqual(recorded_date('高廟丙寅一八六六年十二月二'),('1866-12','month',False))
         self.assertEqual(recorded_date('丙寅一八六六年閏五月廿六日卒'),('1866-05-26','day',True))
         self.assertEqual(recorded_date('辛巳一九四一年六月二十日生'),('1941-06-20','day',False))
+        self.assertEqual(recorded_date('甲午一九五四年陽三月二日生'),('1954-03-02','day',False))
         self.assertEqual(recorded_date('庚申十二月初二日卒'),(None,None,None))
+
+    def test_era_ganji_and_parse_date_fields(self):
+        self.assertEqual(era_ganji_year('英廟', '丙申'), 1776)
+        self.assertEqual(era_ganji_year('正廟', '丁巳'), 1797)
+        self.assertEqual(era_ganji_year('高廟', '丁丑'), 1877)
+        f_era = parse_date_fields('高廟丁丑十月二十五日生')
+        self.assertEqual(f_era['recorded_date'], '1877-10-25')
+        self.assertEqual(f_era['source_calendar'], 'lunisolar')
+        self.assertEqual(f_era['source_calendar_basis'], 'historical_context')
+        self.assertEqual(f_era['lunisolar_date'], '1877-10-25')
+        self.assertEqual(f_era['lunisolar_leap_month'], 0)
+        f_yang = parse_date_fields('甲午一九五四年陽三月二日生')
+        self.assertEqual(f_yang['recorded_date'], '1954-03-02')
+        self.assertEqual(f_yang['source_calendar'], 'gregorian')
+        self.assertEqual(f_yang['source_calendar_basis'], 'explicit')
+        self.assertEqual(f_yang['gregorian_conversion_method'], 'explicit_gregorian')
+        self.assertIsNotNone(f_yang['gregorian_date_start_day'])
+        self.assertEqual(f_yang['gregorian_date_start_day'], f_yang['gregorian_date_end_day'])
+        f_mod = parse_date_fields('辛巳一九四一年六月二十日生')
+        self.assertEqual(f_mod['source_calendar'], 'unknown')
+        self.assertEqual(f_mod['source_calendar_basis'], 'unknown')
+        f_bad = parse_date_fields('己巳一九○五年生')
+        self.assertEqual(f_bad['source_date_certainty'], 'uncertain')
 
     def test_three_digit_year_is_kept_as_written(self):
         # Some genealogies record years before 1000; check_date decides whether to doubt one.
@@ -40,3 +64,12 @@ class CheckDateTests(unittest.TestCase):
 
     def test_cycle_label_alone(self):
         self.assertEqual(check_date('乙丑生'), ('birth', []))
+
+    def test_parse_date_fields_era_ganji_contradiction_is_uncertain(self):
+        from claim_dates import parse_date_fields
+        bad = parse_date_fields('高廟乙卯五月二日生')
+        self.assertIsNone(bad['recorded_date'])
+        self.assertEqual(bad['source_era_label'], '高廟')
+        self.assertEqual(bad['source_cyclical_year'], '乙卯')
+        self.assertEqual(bad['source_date_certainty'], 'uncertain')
+        self.assertEqual(bad['source_calendar'], 'lunisolar')

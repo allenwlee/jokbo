@@ -1,9 +1,9 @@
 {
-  "source_revision": "3297dc4c93dcd0fd0d673a1aae64ae1cfcb5a5a4",
-  "exported_at": "2026-12-08T20:13:10+09:00",
-  "manifest_sha256": "bd85508fc634247a563c6e59497ff78a90e8a6c17a7a6dbeaf274ff0bf3d3301",
+  "source_revision": "c8badc3a134ab3a598a1f3a303a24a5b28498d7e",
+  "exported_at": "2026-12-08T20:50:29+09:00",
+  "manifest_sha256": "62c5773b18c6a194dfc447fb46973ceffa844edd9815e37587b2f298cc9b5796",
   "stage": 1,
-  "file_count": 60,
+  "file_count": 61,
   "files": [
     {
       "path": "AGENTS.md",
@@ -38,8 +38,8 @@
     {
       "path": "database/claim_dates.py",
       "mode": "copy",
-      "sha256": "cb7ec62a9419db1bad29e2b67a96a819ffba3251c7dad69982f0d1f744fa3e48",
-      "bytes": 4073
+      "sha256": "6002a1b9f6fc5163a16d1ef994ef587d3aeca1078bed7da89cc73d2e9e59f393",
+      "bytes": 9938
     },
     {
       "path": "database/entry_columns.py",
@@ -50,8 +50,8 @@
     {
       "path": "database/test_claim_dates.py",
       "mode": "copy",
-      "sha256": "548b74bd70b1c15fbab2eaf5120fdebe678e45c1790b8f5b9ec04a3672c0c167",
-      "bytes": 2251
+      "sha256": "354277ae5c415fa0904ad3db3e92a572d33dabb3a59be746ba3dbac3aa1c528f",
+      "bytes": 4403
     },
     {
       "path": "database/test_entry_columns.py",
@@ -68,8 +68,8 @@
     {
       "path": "docs/methods/database-import.md",
       "mode": "edition",
-      "sha256": "1535abc77bb0f5cb35c5bf7c262e0d5d0c975a68c9296c1060e58b21fc0d7960",
-      "bytes": 18580
+      "sha256": "edb43d6e37f35fe9123c06b968ed29c245dafb0cf77a1755354fbd727c37f0cc",
+      "bytes": 19017
     },
     {
       "path": "docs/methods/editorial-review.md",
@@ -128,8 +128,8 @@
     {
       "path": "journal/README.md",
       "mode": "edition",
-      "sha256": "f75d6786a06a6869a72b3c7219ebd23bd3da84295d18cf94aa77cbd5bec5412d",
-      "bytes": 39523
+      "sha256": "b8ec3cb04500ea5a5947e3f17fb481ee82f63ba1250b124592544becceb097bc",
+      "bytes": 42791
     },
     {
       "path": "journal/costs-and-models.md",
@@ -304,6 +304,12 @@
       "mode": "edition",
       "sha256": "244b4d08fd97807e9be0b987554c8c6de8648fc5ffdc262b3621b1690654b86d",
       "bytes": 12394
+    },
+    {
+      "path": "journal/lessons/2026-12-08-205000-normalizing-historical-dates.md",
+      "mode": "edition",
+      "sha256": "56baeecf25c289f5b6520fef9440b3b9f045cdb2adfd20e6a15b490a6bcf3bd3",
+      "bytes": 10338
     },
     {
       "path": "research/hojok-samples/imsil-1792-park-seong-hyeop.jpg",

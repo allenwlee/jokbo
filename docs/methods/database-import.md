@@ -122,7 +122,7 @@ python -B -m unittest discover -s database -p 'test_entry_columns.py' -v
 
 Once facts have controlled kinds, every proposed appearance in `people` is checked against the scan and recorded in an append-only ledger (`database/reference/appearance-decisions.json`, applied by `database/appearance_decisions.py`). Applying the ledger adds one column (`people.review_status`: `unreviewed`, `real`, `dropped`, or `merged`) and zero new tables, writes a receipt with before/after SHA-256 hashes, and never deletes rows.
 
-Eight decision types cover appearance review, cross-page identity linking, and kinship verification:
+Nine decision types cover appearance review, cross-page identity linking, kinship verification, and date overrides:
 
 | Type | What it does |
 |---|---|
@@ -133,7 +133,8 @@ Eight decision types cover appearance review, cross-page identity linking, and k
 | `name_span` | Corrects a name's printed runs by creating a new `ledger-<id>` passage verified against `layout_runs`, leaving any shared passage intact and turning a trimmed wife honorific title into an `honour` fact if none exists. |
 | `identify` | Links two verified `real` appearances of the same historical person across pages via `relationships(relationship_type='same_person')`, keeping both `review_status = 'real'` and refusing conflicting verified 4-digit birth years unless explicitly overridden. |
 | `relationship` | Confirms an existing `model_proposal` link or adds a verified `ledger-*` `parent`/`spouse`/`sibling` link with `original_label` (`子`/`女`/`父`/`配`), optional rule provenance (`inference_rule_id`, `inference_rule_version`, `inference_evidence_ref`), and optional unnamed `new_person` creation (refreshing `dossiers.jsonl.gz`). Refuses dropped/merged endpoints, self-parenting across `same_person`, and parent cycles. |
-| `reject_relationship` | Marks a wrong or noisy model proposal `review_status = 'rejected'` without deleting the row; `publish/privacy_register.py` ignores rejected links. |
+| `reject_relationship` | Marks a wrong or noisy model proposal `review_status = 'rejected'` without deleting the row (or retracts a superseded `ledger-*` link when paired with `supersedes`); `publish/privacy_register.py` ignores rejected links. |
+| `date_override` | Overrides structured date columns (`recorded_date`, precision, certainty, calendar, era, cyclical year, leap flag, Gregorian day bounds) on scan-verified truncations, cross-page wraps, or printed-book typos while keeping `original_text` and `date_as_written` immutable; replayed automatically by `database/normalize_dates.py`. |
 
 Lessons from the Lee book ([reviewing person appearances against the scan](../../journal/lessons/2026-12-08-133500-reviewing-appearances-against-the-scan.md)):
 

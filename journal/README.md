@@ -13,7 +13,7 @@ All times are Japan Standard Time (JST, UTC+9).
 - The [stage log](#stage-log) below is in date order. Each day links to the lessons that came out of it.
 - Each [lesson](lessons/) follows the same shape: Summary, Impact, How it was noticed, Root cause, Fix, Lesson, Evidence. This is a "blameless" format: it describes what the process allowed to happen, not who made the mistake.
 - [Costs and models](costs-and-models.md) lists every recorded model, provider, cost and timing, and every gap where nothing was recorded.
-- The [coverage table](#coverage-of-the-57-documented-mistakes) maps each of the 57 documented mistakes and challenges to its lesson.
+- The [coverage table](#coverage-of-the-61-documented-mistakes) maps each of the 61 documented mistakes and challenges to its lesson.
 
 The Evidence section of each lesson names the internal records it draws on, such as "the conversion work log" or "the run record for the grouping trial". Those records stay in the project's private repository, because they contain family data. The figures in this journal are copied from them.
 
@@ -140,7 +140,15 @@ On 27 November, planning for this public repository found several ways family da
 - Models and costs: no model API calls; done in a coding-assistant session.
 - Lesson: [verifying kinship from chart geometry instead of model guesses](lessons/2026-12-08-200500-verifying-kinship-from-chart-geometry.md).
 
-## Coverage of the 57 documented mistakes
+### 8 December: normalizing historical dates
+
+- Extended `database/claim_dates.py` (supporting optional `陽`/`陰` before `月`, deterministic Joseon `reign + ganji` resolution with automatic `uncertain` marking on contradictory pairs, and explicit Gregorian day bounds), added `database/normalize_dates.py` (`0` new tables, `0` new columns; preserves `original_text` and `date_as_written` verbatim and rebuilds `birth_year_claims` over `fact_kind = 'birth'` on `real` people), added the 9th ledger decision type `date_override` (plus `reject_relationship` retraction via `supersedes`) to `database/appearance_decisions.py`, and added `check_dates()` to `database/verify_edition.py`.
+- Audited all 46 `check_date()`/chronology flags plus 24 undated truncated/edge rows against 180-DPI scans, dry-simulated post-override `>1` birth-year and parent–child age-gap checks, and delivered all **58** proposed ledger decisions (46 layout/wrap/kind/split-prefix fixes, 8 unambiguous 1989 typesetter year slips, 3 printed 60-year cycle slips, and 1 retracted Step 7 adoption-note link) plus the scan-verified 1989 `己`/`乙` and `cycle-mismatch` catalog and **20** stratified random spot-checks on one consolidated HTML review page. The maintainer approved all proposals.
+- **Step 8 complete:** **2,023** birth/death-family facts normalized (`1,540` real date facts with `recorded_date`: `1,365` day, `18` month, `157` year; `sub_1000_recorded_years = 0`; `16` Gregorian, `310` lunisolar, `1,488` unmarked 1896–1989; `1,333` rows in `birth_year_claims`; working privacy register fail-closed at `253` open with `0` newly opened).
+- Models and costs: no model API calls; done in a coding-assistant session.
+- Lesson: [normalizing historical dates, separating layout splits from source-book typos](lessons/2026-12-08-205000-normalizing-historical-dates.md).
+
+## Coverage of the 61 documented mistakes
 
 Every mistake and challenge documented in the project's records maps to one lesson. Some lessons cover several items that share a cause.
 
@@ -203,6 +211,10 @@ Every mistake and challenge documented in the project's records maps to one less
 | 55 | Four physical chart-grid traps broke naive geometry: a mid-spread generation-band transition on spread 17 (`20→25`), 6+ page blank upper-row spans, children wrapping to the right of a new `見上` head under blank whitespace, and 15 wrapped `日 \| 生父…` wife birth-date columns mimicking adoption `生父` notes | [Verifying kinship](lessons/2026-12-08-200500-verifying-kinship-from-chart-geometry.md) |
 | 56 | Role inversion on traditional `女 + husband` pairs (`candidate-*` holds the husband with leftover marker `女`, unnamed `model-*` holds the Lee daughter) plus 27 single-row `女 + husband` entries needing unnamed daughter splits so parent links sit on the daughter, not the husband | [Verifying kinship](lessons/2026-12-08-200500-verifying-kinship-from-chart-geometry.md) |
 | 57 | Distinct-person DAG self-loop guard caught an accidental Step 6 father–son merge on p. 16; role audit caught a wrapped university-enrollment continuation; `publish/privacy_register.py` updated to ignore `review_status = 'rejected'` links | [Verifying kinship](lessons/2026-12-08-200500-verifying-kinship-from-chart-geometry.md) |
+| 58 | `check_date()` skipped truncated years without `年`, a `月`-for-`年` typo, a misclassified `見上` cross-reference, and 7 cross-page date wraps (including wrapped husband facts attached to wives); `陽` between `年` and `月` dropped month/day on 12 solar dates | [Normalizing dates](lessons/2026-12-08-205000-normalizing-historical-dates.md) |
+| 59 | Split `reign + ganji` prefix rows injected conflicting second birth years on 2 people; post-override chronology checks caught a duplicate un-overridden typo row and a Step 7 adoption-note parent link | [Normalizing dates](lessons/2026-12-08-205000-normalizing-historical-dates.md) |
+| 60 | Systematic 1989 printed-book `己`/`乙` confusion caused 8 `cycle-mismatch` dates and all 4 unresolvable Joseon `reign + ganji` dates, alongside 6 unambiguous typesetter year slips and printed 60-year cycle / chronology inversions | [Normalizing dates](lessons/2026-12-08-205000-normalizing-historical-dates.md) |
+| 61 | Resolving `recorded_date` on split bare `reign + ganji` rows triggered `publish/privacy_register.py`'s fail-closed `partial: True` guard on 11 pre-1920 records (`264 → 253` open, 0 newly opened) | [Normalizing dates](lessons/2026-12-08-205000-normalizing-historical-dates.md) |
 | — | Publishing stage: leak risks found while planning this repository | [Publishing without leaking](lessons/2026-11-27-131423-publishing-without-leaking.md) |
 
 ## All lessons
@@ -235,3 +247,4 @@ Every mistake and challenge documented in the project's records maps to one less
 26. [Reviewing person appearances against the scan](lessons/2026-12-08-133500-reviewing-appearances-against-the-scan.md) (items 40–49)
 27. [Identifying the same person across pages](lessons/2026-12-08-185000-identifying-people-across-pages.md) (items 50–53)
 28. [Verifying kinship from chart geometry instead of model guesses](lessons/2026-12-08-200500-verifying-kinship-from-chart-geometry.md) (items 54–57)
+29. [Normalizing historical dates, separating layout splits from source-book typos](lessons/2026-12-08-205000-normalizing-historical-dates.md) (items 58–61)
