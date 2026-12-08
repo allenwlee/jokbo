@@ -122,7 +122,7 @@ python -B -m unittest discover -s database -p 'test_entry_columns.py' -v
 
 Once facts have controlled kinds, every proposed appearance in `people` is checked against the scan and recorded in an append-only ledger (`database/reference/appearance-decisions.json`, applied by `database/appearance_decisions.py`). Applying the ledger adds one column (`people.review_status`: `unreviewed`, `real`, `dropped`, or `merged`) and zero new tables, writes a receipt with before/after SHA-256 hashes, and never deletes rows.
 
-Six decision types cover appearance review and cross-page identity linking:
+Eight decision types cover appearance review, cross-page identity linking, and kinship verification:
 
 | Type | What it does |
 |---|---|
@@ -132,6 +132,8 @@ Six decision types cover appearance review and cross-page identity linking:
 | `fact_kind` | Overrides one fact's kind after the text rules run (for example, index page numbers misread as `age` or `birth`). |
 | `name_span` | Corrects a name's printed runs by creating a new `ledger-<id>` passage verified against `layout_runs`, leaving any shared passage intact and turning a trimmed wife honorific title into an `honour` fact if none exists. |
 | `identify` | Links two verified `real` appearances of the same historical person across pages via `relationships(relationship_type='same_person')`, keeping both `review_status = 'real'` and refusing conflicting verified 4-digit birth years unless explicitly overridden. |
+| `relationship` | Confirms an existing `model_proposal` link or adds a verified `ledger-*` `parent`/`spouse`/`sibling` link with `original_label` (`子`/`女`/`父`/`配`), optional rule provenance (`inference_rule_id`, `inference_rule_version`, `inference_evidence_ref`), and optional unnamed `new_person` creation (refreshing `dossiers.jsonl.gz`). Refuses dropped/merged endpoints, self-parenting across `same_person`, and parent cycles. |
+| `reject_relationship` | Marks a wrong or noisy model proposal `review_status = 'rejected'` without deleting the row; `publish/privacy_register.py` ignores rejected links. |
 
 Lessons from the Lee book ([reviewing person appearances against the scan](../../journal/lessons/2026-12-08-133500-reviewing-appearances-against-the-scan.md)):
 
@@ -150,3 +152,12 @@ Once appearances are settled, link repeated appearances of the same person acros
 - **Parse `見上`/`見下` directly from `layout_runs`.** Fact extraction missed 79 of 214 printed cross-reference runs; joining `layout_runs` via `passage_runs` in one bulk query recovers all of them cleanly.
 - **Anchor `早見表` index matching on `(x, y)` column geometry, never global name lookup.** Shared generation names plus index-vs-chart Hanja variants create silent homonym traps if matched globally; column bottom page numbers (`y > 1550`), parent/child chains, and the `現住所` residence band (`y ≈ 1518–1650`) resolve both index links and front/back-matter prose cleanly while exposing leftover index duplicates and non-people.
 - **Keep `identify` separate from `merge`, and never link unreferenced homonyms.** Only link repeated chart names without a `見上`/`見下` pointer when explicit adoption notes (`系…后` / `生父…`) or lineage prove the same person. Dry-validate every review batch through `appearance_decisions.check()` before generating side-by-side scan review cards, and diff `publish/privacy_register.py` after apply to verify `open` stays unchanged.
+
+## Verifying kinship from chart geometry
+
+Once cross-page `same_person` links exist, verify parent–child, spouse, and in-law-father links using scan-measured horizontal rules (`database/runs/chart-row-measurements.json`) and right-to-left column alignment rather than trusting page-scoped model guesses (`database/verify_edition.py::check_kinship`). Lessons from the Lee book ([verifying kinship from chart geometry instead of model guesses](../../journal/lessons/2026-12-08-200500-verifying-kinship-from-chart-geometry.md)):
+
+- **Reject noisy model proposals in place (`reject_relationship`) and verify rule provenance.** Page-scoped readers got 45% of relationships wrong (index dumps, inverted `父 → wife` and `child` rows, dropped/merged endpoints, and wrapped children attached to the wrong branch head). Mark wrong links `rejected` without deleting rows and ignore `rejected` links in downstream tools (`publish/privacy_register.py`).
+- **Check both halves of every spread for generation labels, and do not cap cross-page lookback.** A spread can switch generation bands mid-spread (left-hand page printing its own right-margin `N世` column), and prolific branches can leave upper rows empty for 6+ pages. Always check `G(prev) + 1 == G(cur)` and keep children sitting to the right of a new `見上` branch head under the previous page's leftmost father.
+- **Check the preceding column before treating `生父` as an adoption.** Fixed-width wife entries routinely wrap the closing `生` of a birth date onto the top of the wife's father column (`日 | 生父…`).
+- **Check which row is the daughter on traditional `女 + husband` entries, and enforce a parent DAG check.** Keep `original_label = '女'` on the Lee daughter (creating an unnamed `editor-*` daughter for single-row `女 + husband` entries) and refuse self-parenting or cycles across `same_person` components.

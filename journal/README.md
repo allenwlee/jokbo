@@ -13,7 +13,7 @@ All times are Japan Standard Time (JST, UTC+9).
 - The [stage log](#stage-log) below is in date order. Each day links to the lessons that came out of it.
 - Each [lesson](lessons/) follows the same shape: Summary, Impact, How it was noticed, Root cause, Fix, Lesson, Evidence. This is a "blameless" format: it describes what the process allowed to happen, not who made the mistake.
 - [Costs and models](costs-and-models.md) lists every recorded model, provider, cost and timing, and every gap where nothing was recorded.
-- The [coverage table](#coverage-of-the-53-documented-mistakes) maps each of the 53 documented mistakes and challenges to its lesson.
+- The [coverage table](#coverage-of-the-57-documented-mistakes) maps each of the 57 documented mistakes and challenges to its lesson.
 
 The Evidence section of each lesson names the internal records it draws on, such as "the conversion work log" or "the run record for the grouping trial". Those records stay in the project's private repository, because they contain family data. The figures in this journal are copied from them.
 
@@ -131,7 +131,16 @@ On 27 November, planning for this public repository found several ways family da
 - Models and costs: no model API calls; done in a coding-assistant session.
 - Lesson: [identifying the same person across pages](lessons/2026-12-08-185000-identifying-people-across-pages.md).
 
-## Coverage of the 53 documented mistakes
+### 8 December: verifying kinship across the whole book
+
+- Extended the append-only ledger (`database/appearance_decisions.py`) with `relationship` (confirming or adding verified links with `original_label`, rule provenance `inference_rule_id`/`version`/`evidence_ref`, and optional unnamed `new_person` + `dossiers.jsonl.gz` refresh) and `reject_relationship` (marking wrong proposals `rejected` without deleting rows; 0 new tables, 0 new columns), enforcing zero dropped/merged endpoints, zero self-parenting across `same_person` components, and zero parent cycles. Updated `publish/privacy_register.py` to skip `rejected` relationships and added `check_kinship()` to `database/verify_edition.py`.
+- Replaced noisy page-scoped model proposals (**713 of 1,581 = 45%** rejected: 377 broken index links, 135 merged-endpoint, 55 dropped-endpoint, 31 inverted `父 → wife`, 27 p. 30 inverted `child`, 57 duplicate rows, 29 wrong chart assignments, 3 parent-on-husband, 1 inverted `生父`) using scan-measured horizontal rules (`chart-row-measurements.json`), generation-band alignment (including a mid-spread generation transition on spread 17), right-to-left column tracking, preceding-column checks separating 15 wrapped `日 | 生父…` wife columns from 8 true adoption `生父` notes, and Step 6's `same_person` links.
+- Auto-applied **2,331** exact `editor_rule` decisions (`1,647` verified same-page links + `684` garbage rejections) and presented all **459** remaining proposals — including 2 retroactive Step 5/6 catches (an index father–son fuse caught by the DAG self-loop guard and a wrapped university-enrollment continuation), 8 geometry-vs-model overrides (+ 29 wrong model rejections), 27 single-row traditional `女 + husband` splits into unnamed Lee daughter + named husband (+ 6 unlinked `夫` husbands), 255 cross-page parent continuations, 68 wrapped wives, 17 wrapped in-law fathers, and 14 adoption `生父` links — plus **20** random spot-checks on one consolidated HTML review page with side-by-side crops. The maintainer approved all proposals.
+- **Step 7 complete:** **1,450 active `parent` links** (100% reviewed and labeled: `806` `子`, `327` `女`, `317` `父`) + **617 active `spouse` links** (100% reviewed), connecting **1,116 distinct descendants** in one unbroken 32-generation tree from the 1st-generation founder (`0` cycles, `0` self-loops, `0` orphans, `0` dropped/merged endpoints; **2,072 distinct real people**; privacy register unchanged at **264 `open`**).
+- Models and costs: no model API calls; done in a coding-assistant session.
+- Lesson: [verifying kinship from chart geometry instead of model guesses](lessons/2026-12-08-200500-verifying-kinship-from-chart-geometry.md).
+
+## Coverage of the 57 documented mistakes
 
 Every mistake and challenge documented in the project's records maps to one lesson. Some lessons cover several items that share a cause.
 
@@ -190,6 +199,10 @@ Every mistake and challenge documented in the project's records maps to one less
 | 51 | Global Hanja name matching on the `早見表` index would silently merge homonyms across branches; `(x, y)` column geometry prevented homonym traps, exposed 38 leftover Step 5 index bugs (3 non-people + 35 same-run duplicates), and surfaced 3 index layout typos + 17 printed-book index-vs-chart spelling variants | [Identifying across pages](lessons/2026-12-08-185000-identifying-people-across-pages.md) |
 | 52 | ~82 unreferenced repeated chart names are distinct homonyms (including two men sharing name and birth year, born 11 days apart) vs. 12 proven adoption pairs; front/back-matter homonyms required `早見表`'s `現住所` residence band to disambiguate | [Identifying across pages](lessons/2026-12-08-185000-identifying-people-across-pages.md) |
 | 53 | Per-person queries against the unindexed `dossier_entries` view stalled on 3,000-row loops; dry-running `appearance_decisions.check()` before HTML generation caught a Hangul-only `model-*` ID mismatch before review | [Identifying across pages](lessons/2026-12-08-185000-identifying-people-across-pages.md) |
+| 54 | Page-scoped vision/LLM extraction failed on 45% of kinship links (713 of 1,581 rejected: 377 index dumps, 27 inverted `child` dumps, 31 inverted `父→wife`, 190 dropped/merged endpoints, 29 wrong chart assignments) while missing 279 `女` daughters, 253 `子` sons, ~130 wives, and 975 of 977 `子`/`女` labels | [Verifying kinship](lessons/2026-12-08-200500-verifying-kinship-from-chart-geometry.md) |
+| 55 | Four physical chart-grid traps broke naive geometry: a mid-spread generation-band transition on spread 17 (`20→25`), 6+ page blank upper-row spans, children wrapping to the right of a new `見上` head under blank whitespace, and 15 wrapped `日 \| 生父…` wife birth-date columns mimicking adoption `生父` notes | [Verifying kinship](lessons/2026-12-08-200500-verifying-kinship-from-chart-geometry.md) |
+| 56 | Role inversion on traditional `女 + husband` pairs (`candidate-*` holds the husband with leftover marker `女`, unnamed `model-*` holds the Lee daughter) plus 27 single-row `女 + husband` entries needing unnamed daughter splits so parent links sit on the daughter, not the husband | [Verifying kinship](lessons/2026-12-08-200500-verifying-kinship-from-chart-geometry.md) |
+| 57 | Distinct-person DAG self-loop guard caught an accidental Step 6 father–son merge on p. 16; role audit caught a wrapped university-enrollment continuation; `publish/privacy_register.py` updated to ignore `review_status = 'rejected'` links | [Verifying kinship](lessons/2026-12-08-200500-verifying-kinship-from-chart-geometry.md) |
 | — | Publishing stage: leak risks found while planning this repository | [Publishing without leaking](lessons/2026-11-27-131423-publishing-without-leaking.md) |
 
 ## All lessons
@@ -221,3 +234,4 @@ Every mistake and challenge documented in the project's records maps to one less
 25. [A model's label is not a kind](lessons/2026-12-07-195057-a-label-is-not-a-kind.md) (items 37, 38, 39)
 26. [Reviewing person appearances against the scan](lessons/2026-12-08-133500-reviewing-appearances-against-the-scan.md) (items 40–49)
 27. [Identifying the same person across pages](lessons/2026-12-08-185000-identifying-people-across-pages.md) (items 50–53)
+28. [Verifying kinship from chart geometry instead of model guesses](lessons/2026-12-08-200500-verifying-kinship-from-chart-geometry.md) (items 54–57)
