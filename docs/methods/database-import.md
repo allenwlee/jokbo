@@ -117,3 +117,24 @@ The checks below come from [years lose their leading 一](../../journal/lessons/
 python -B -m unittest discover -s database -p 'test_claim_dates.py' -v
 python -B -m unittest discover -s database -p 'test_entry_columns.py' -v
 ```
+
+## Reviewing appearances with a ledger
+
+Once facts have controlled kinds, every proposed appearance in `people` is checked against the scan and recorded in an append-only ledger (`database/reference/appearance-decisions.json`, applied by `database/appearance_decisions.py`). Applying the ledger adds one column (`people.review_status`: `unreviewed`, `real`, `dropped`, or `merged`) and zero new tables, writes a receipt with before/after SHA-256 hashes, and never deletes rows.
+
+Five decision types cover the review:
+
+| Type | What it does |
+|---|---|
+| `appearance` | Marks a `person_id` `real` or `dropped` with a reason and source (`editor`, `editor_rule`, or `assistant`). |
+| `merge` | Marks a duplicate `person_id` `merged` and adds a `same_person` relationship to `into` (with an optional `basis`). |
+| `move_fact` | Reassigns a misplaced fact to the person it actually describes (creating an unnamed record if needed) and updates its `fact_kind`. |
+| `fact_kind` | Overrides one fact's kind after the text rules run (for example, index page numbers misread as `age` or `birth`). |
+| `name_span` | Corrects a name's printed runs by creating a new `ledger-<id>` passage verified against `layout_runs`, leaving any shared passage intact and turning a trimmed wife honorific title into an `honour` fact if none exists. |
+
+Lessons from the Lee book ([reviewing person appearances against the scan](../../journal/lessons/2026-12-08-133500-reviewing-appearances-against-the-scan.md)):
+
+- **Settle index pages as one class first.** Index tables mix branch names, column headings, generation-name headers, and page numbers into the same grid as personal names.
+- **Do not treat daughter + husband shared text as a duplicate.** A daughter printed as 女 followed by her husband's name shares printed runs with the husband's record; they are two people.
+- **Flag margin generation labels and numerals.** Row headers in the form `<generation>世<column>` can be misread as people and linked as ancestors' parents.
+- **Put every fact on the person it describes.** Move misplaced facts first and retire "whose" kinds (`spouse_birth`, `in_law_birth`, etc.) so the privacy register can read `fact_kind = 'birth'` directly.

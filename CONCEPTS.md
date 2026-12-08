@@ -31,3 +31,6 @@ A complete build of the database kept under the work directory for review and me
 
 ### Published edition
 The one packaged build of the database that readers and the public export rely on, with its fingerprints recorded beside it. It changes only through a deliberate release, never through a working rebuild.
+
+### Appearance review ledger
+An append-only JSON file of reviewed decisions (`appearance`, `merge`, `move_fact`, `fact_kind`, `name_span`) that turns proposed person appearances into `real`, `dropped`, or `merged` records in `people.review_status`. Each decision records its date, reason, and source (`editor`, `editor_rule`, or `assistant`). Applying the ledger never deletes rows and never mutates shared `source_passages`; name fixes create a new ledger-owned passage verified against the printed layout runs.

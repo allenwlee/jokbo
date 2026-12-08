@@ -1,9 +1,9 @@
 {
-  "source_revision": "07624c26bcb25d9dc115a4af074df191b420edac",
-  "exported_at": "2026-12-07T19:52:47+09:00",
-  "manifest_sha256": "08ac469927529d82f54dec53cca9faa836c03bfe748344b0f9e9063cb83b6dc8",
+  "source_revision": "79ec7d13d724da0112da89f02cff2369258028ab",
+  "exported_at": "2026-12-08T13:33:59+09:00",
+  "manifest_sha256": "bc636dfefef35b0e1a84417c627130aa270780afa20efd427adb2972c152543b",
   "stage": 1,
-  "file_count": 57,
+  "file_count": 58,
   "files": [
     {
       "path": "AGENTS.md",
@@ -14,8 +14,8 @@
     {
       "path": "CONCEPTS.md",
       "mode": "copy",
-      "sha256": "f35def8b08ea4ebfeb90ee8970b51f18628d85ba1b907fe0a4df5d1e17ed2775",
-      "bytes": 2116
+      "sha256": "9a385c285454872ea784947f919cf8a1478e9d16cb9f599870a0b4393190e40b",
+      "bytes": 2630
     },
     {
       "path": "LICENSE",
@@ -68,8 +68,8 @@
     {
       "path": "docs/methods/database-import.md",
       "mode": "edition",
-      "sha256": "15c3de8eca9542bd085e679d6e9177b740fbc64fb10003d9ed41cd4ba2cdef67",
-      "bytes": 10383
+      "sha256": "e94d59649bff41f1c68327c9d62950afc21faf9bf09878971db211014dac3370",
+      "bytes": 12599
     },
     {
       "path": "docs/methods/editorial-review.md",
@@ -128,8 +128,8 @@
     {
       "path": "journal/README.md",
       "mode": "edition",
-      "sha256": "55dad6903a631ab5752a8b38dd7901a8224316f05d4ee87d0dbf7ca6766078e4",
-      "bytes": 24050
+      "sha256": "88fc3dfa0c08cd98bbb7051035d1ac2ba74b4c025e3e7f2d78fdff0d4c309138",
+      "bytes": 26965
     },
     {
       "path": "journal/costs-and-models.md",
@@ -286,6 +286,12 @@
       "mode": "edition",
       "sha256": "f24b5a9ad7bd8184ee356668706292c482e1237a119cc5dcab7173eb892c1305",
       "bytes": 9328
+    },
+    {
+      "path": "journal/lessons/2026-12-08-133500-reviewing-appearances-against-the-scan.md",
+      "mode": "edition",
+      "sha256": "138740b26c95f1400cf0c291e9809cc9a93b1195ea1d803fda4d55040a8947fd",
+      "bytes": 10572
     },
     {
       "path": "research/hojok-samples/imsil-1792-park-seong-hyeop.jpg",
