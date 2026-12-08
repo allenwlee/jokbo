@@ -13,7 +13,7 @@ All times are Japan Standard Time (JST, UTC+9).
 - The [stage log](#stage-log) below is in date order. Each day links to the lessons that came out of it.
 - Each [lesson](lessons/) follows the same shape: Summary, Impact, How it was noticed, Root cause, Fix, Lesson, Evidence. This is a "blameless" format: it describes what the process allowed to happen, not who made the mistake.
 - [Costs and models](costs-and-models.md) lists every recorded model, provider, cost and timing, and every gap where nothing was recorded.
-- The [coverage table](#coverage-of-the-43-documented-mistakes) maps each of the 43 documented mistakes and challenges to its lesson.
+- The [coverage table](#coverage-of-the-46-documented-mistakes) maps each of the 46 documented mistakes and challenges to its lesson.
 
 The Evidence section of each lesson names the internal records it draws on, such as "the conversion work log" or "the run record for the grouping trial". Those records stay in the project's private repository, because they contain family data. The figures in this journal are copied from them.
 
@@ -112,15 +112,16 @@ On 27 November, planning for this public repository found several ways family da
 - Models and costs: no model API calls; the review was done in a coding-assistant session.
 - Lesson: [a model's label is not a kind](lessons/2026-12-07-195057-a-label-is-not-a-kind.md).
 
-### 7–8 December: reviewing person appearances (ledger, misplaced facts, index pages and pp. 17–26 pilot)
+### 7–8 December: reviewing person appearances (ledger, misplaced facts, index pages, pp. 17–26 pilot and pp. 27–46 batch 2)
 
 - 7 December: built the append-only appearance review ledger (`database/appearance_decisions.py`, 1 column `people.review_status`, 0 new tables). Moved all 18 misplaced facts to the person each describes, retired the six "whose" kinds and `spouse_rank` (32 active kinds), and updated `publish/privacy_register.py` to read `fact_kind = 'birth'` and treat `same_person` as a restricting peer. Three wives born in 1822, 1840 and 1887 moved from `unplaceable` to `open` (264 → 267 open on the working edition).
 - 8 December: classified all 902 index-page records (pp. 3–16) as one class: 798 `real` and 104 `dropped` (generation-name patterns, headers, branch names, page numbers read as names, and 諱), plus 72 `fact_kind` overrides fixing all 40 `age` facts and 30 p. 12 "births" to `page_reference`.
-- 8 December: piloted page-by-page scan review on pp. 17–26 (259 records: 243 `real`, 8 `merged`, 8 `dropped`; 42 cards flagged, 16%). Added `name_span` decisions (creating a new `ledger-<id>` passage without mutating shared passages, preserving trimmed wife titles as `honour` facts) and optional merge `basis`. Established the principle that historical figures named in biographies stay `real` ("the database preserves every detail the book prints, not only family"). Working edition now stands at 1,271 ledger decisions: 1,041 `real`, 112 `dropped`, 8 `merged`, 2,188 `unreviewed` (pp. 27–137 remaining).
+- 8 December (pilot, pp. 17–26): reviewed 259 records (243 `real`, 8 `merged`, 8 `dropped`; 42 cards flagged, 16%). Added `name_span` decisions (creating a new `ledger-<id>` passage without mutating shared passages, preserving trimmed wife titles as `honour` facts) and optional merge `basis`. Established the principle that historical figures named in biographies stay `real` ("the database preserves every detail the book prints, not only family").
+- 8 December (batch 2, pp. 27–46): switched to 20-page batches with routine name fixes listed in a summary table. Reviewed 489 records (450 `real`, 37 `merged`, 2 `dropped`; 574 new decisions including 18 moved facts and 67 `name_span` fixes). Resolved 12 cross-page/continuation `unnamed` placeholders, 17 same-page chart-subject duplicates, 4 fake wife-surname `parent` records, a source-book typesetter omission of `父` verified by column pitch and period naming rules, 12 non-adjacent/numeral absorbed date characters, and a `name_span` re-apply idempotency bug when `from_text` is present. Moving wife births off father-in-law records moved the working edition's privacy register from 267 → 266 `open` (closing one father falsely opened by his daughter's 1912 birth; two 19th-century wives swapped `open` off their fathers). Working edition now stands past the halfway mark at 1,845 ledger decisions: 1,491 `real`, 114 `dropped`, 45 `merged`, 1,699 `unreviewed` (pp. 47–137 remaining).
 - Models and costs: no model API calls; done in coding-assistant sessions.
 - Lesson: [reviewing person appearances against the scan](lessons/2026-12-08-133500-reviewing-appearances-against-the-scan.md).
 
-## Coverage of the 43 documented mistakes
+## Coverage of the 46 documented mistakes
 
 Every mistake and challenge documented in the project's records maps to one lesson. Some lessons cover several items that share a cause.
 
@@ -168,7 +169,10 @@ Every mistake and challenge documented in the project's records maps to one less
 | 40 | Index headings, branch names, page numbers (104 records) and margin generation labels (5 records on pp. 17–26) were extracted as people; 40 `age` facts and 30 index "births" were page numbers | [Reviewing appearances](lessons/2026-12-08-133500-reviewing-appearances-against-the-scan.md) |
 | 41 | Same printed name split into up to four records, while daughters printed as 女 + husband's name legitimately share text with the husband and are not duplicates | [Reviewing appearances](lessons/2026-12-08-133500-reviewing-appearances-against-the-scan.md) |
 | 42 | Truncated or title-bearing names sat on shared passages that could not be edited in place without corrupting other records | [Reviewing appearances](lessons/2026-12-08-133500-reviewing-appearances-against-the-scan.md) |
-| 43 | A transcription typo (西 for 酉 on p. 25) survived whole-book proofing; pilot spot-checks were accepted in chat without opening the review page | [Reviewing appearances](lessons/2026-12-08-133500-reviewing-appearances-against-the-scan.md) |
+| 43 | A transcription typo (西 for 酉 on p. 25) and a Hangul vowel misreading (p. 34) survived whole-book proofing; pilot and batch 2 spot-checks were accepted in chat without opening the review page | [Reviewing appearances](lessons/2026-12-08-133500-reviewing-appearances-against-the-scan.md) |
+| 44 | Cross-page and column-wrap continuations spawned 12 `unnamed` placeholder records; four fake `parent` records were sliced from wives' own surnames (`<surname>氏`); a daughter's `女` marker and Hangul name were split into two spouse-linked records | [Reviewing appearances](lessons/2026-12-08-133500-reviewing-appearances-against-the-scan.md) |
+| 45 | Source-book typesetter omission of `父` before a wife's father (verified by column pitch and period naming convention); stem heuristic missed 12 non-adjacent/numeral absorbed date characters and the wife title `恭人` | [Reviewing appearances](lessons/2026-12-08-133500-reviewing-appearances-against-the-scan.md) |
+| 46 | Ledger `name_span` validation rejected re-applying an already-applied fix carrying `from_text`; a father-in-law had been falsely opened in the privacy register by his daughter's 1912 birth date | [Reviewing appearances](lessons/2026-12-08-133500-reviewing-appearances-against-the-scan.md) |
 | — | Publishing stage: leak risks found while planning this repository | [Publishing without leaking](lessons/2026-11-27-131423-publishing-without-leaking.md) |
 
 ## All lessons
@@ -198,4 +202,4 @@ Every mistake and challenge documented in the project's records maps to one less
 23. [Publishing the methods without publishing the family](lessons/2026-11-27-131423-publishing-without-leaking.md) (publishing stage)
 24. [Years lose their leading 一](lessons/2026-11-28-221257-years-lose-their-leading-one.md) (item 36)
 25. [A model's label is not a kind](lessons/2026-12-07-195057-a-label-is-not-a-kind.md) (items 37, 38, 39)
-26. [Reviewing person appearances against the scan](lessons/2026-12-08-133500-reviewing-appearances-against-the-scan.md) (items 40, 41, 42, 43)
+26. [Reviewing person appearances against the scan](lessons/2026-12-08-133500-reviewing-appearances-against-the-scan.md) (items 40–46)

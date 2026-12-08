@@ -1,6 +1,6 @@
 {
-  "source_revision": "79ec7d13d724da0112da89f02cff2369258028ab",
-  "exported_at": "2026-12-08T13:33:59+09:00",
+  "source_revision": "30d6f1833c13d474eedf07ed2733bdaa2e1d39da",
+  "exported_at": "2026-12-08T13:53:34+09:00",
   "manifest_sha256": "bc636dfefef35b0e1a84417c627130aa270780afa20efd427adb2972c152543b",
   "stage": 1,
   "file_count": 58,
@@ -68,8 +68,8 @@
     {
       "path": "docs/methods/database-import.md",
       "mode": "edition",
-      "sha256": "e94d59649bff41f1c68327c9d62950afc21faf9bf09878971db211014dac3370",
-      "bytes": 12599
+      "sha256": "34c0f415b65f2cfc0cbc34cf7acf41319d253596cdb5d7af6cda96481f0360c7",
+      "bytes": 13357
     },
     {
       "path": "docs/methods/editorial-review.md",
@@ -128,8 +128,8 @@
     {
       "path": "journal/README.md",
       "mode": "edition",
-      "sha256": "88fc3dfa0c08cd98bbb7051035d1ac2ba74b4c025e3e7f2d78fdff0d4c309138",
-      "bytes": 26965
+      "sha256": "b355c262f3af8804c7a00c509bba67f075b3f95a6bc9dcda37db0b51bffa4a5b",
+      "bytes": 28843
     },
     {
       "path": "journal/costs-and-models.md",
@@ -290,8 +290,8 @@
     {
       "path": "journal/lessons/2026-12-08-133500-reviewing-appearances-against-the-scan.md",
       "mode": "edition",
-      "sha256": "138740b26c95f1400cf0c291e9809cc9a93b1195ea1d803fda4d55040a8947fd",
-      "bytes": 10572
+      "sha256": "dc71941a1e63eb11f2865cdca3c851c1d0a65d675f35c8ccdc943191f77668f7",
+      "bytes": 16494
     },
     {
       "path": "research/hojok-samples/imsil-1792-park-seong-hyeop.jpg",
