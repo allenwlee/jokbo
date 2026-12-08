@@ -13,7 +13,7 @@ All times are Japan Standard Time (JST, UTC+9).
 - The [stage log](#stage-log) below is in date order. Each day links to the lessons that came out of it.
 - Each [lesson](lessons/) follows the same shape: Summary, Impact, How it was noticed, Root cause, Fix, Lesson, Evidence. This is a "blameless" format: it describes what the process allowed to happen, not who made the mistake.
 - [Costs and models](costs-and-models.md) lists every recorded model, provider, cost and timing, and every gap where nothing was recorded.
-- The [coverage table](#coverage-of-the-61-documented-mistakes) maps each of the 61 documented mistakes and challenges to its lesson.
+- The [coverage table](#coverage-of-the-64-documented-mistakes) maps each of the 64 documented mistakes and challenges to its lesson.
 
 The Evidence section of each lesson names the internal records it draws on, such as "the conversion work log" or "the run record for the grouping trial". Those records stay in the project's private repository, because they contain family data. The figures in this journal are copied from them.
 
@@ -148,7 +148,14 @@ On 27 November, planning for this public repository found several ways family da
 - Models and costs: no model API calls; done in a coding-assistant session.
 - Lesson: [normalizing historical dates, separating layout splits from source-book typos](lessons/2026-12-08-205000-normalizing-historical-dates.md).
 
-## Coverage of the 61 documented mistakes
+### 8 December: normalizing places and resolving burial dittos
+
+- Built a 258-node Korean and international administrative hierarchy (`database/reference/places.json`) and snapshot-guarded `database/normalize_places.py` (`0` new tables, `0` new columns; added `check_places()` to `database/verify_edition.py`).
+- Linked **670 of 722** real place-bearing facts (`292` burials, `232` clan seats, `145` residences, `1` birth place), including **24 of 27** burial dittos (`墓右同`, `右同`, `墓上同`, `墓同上丁坐`, `墓同原`, `墓乾位雙墳`) resolved across `same_person` components with `place_match_source_passage_id` provenance, and fixed **9** misclassified `residence` rows (`8` `大在`/`서울大在` → `education`, `1` `禁養山` → `burial`) via the append-only ledger after maintainer review ("accept all").
+- Models and costs: no model API calls; done in a coding-assistant session.
+- Lesson: [normalizing places, resolving burial dittos, and catching non-place codes](lessons/2026-12-08-224000-normalizing-places-and-burial-dittos.md).
+
+## Coverage of the 64 documented mistakes
 
 Every mistake and challenge documented in the project's records maps to one lesson. Some lessons cover several items that share a cause.
 
@@ -215,6 +222,9 @@ Every mistake and challenge documented in the project's records maps to one less
 | 59 | Split `reign + ganji` prefix rows injected conflicting second birth years on 2 people; post-override chronology checks caught a duplicate un-overridden typo row and a Step 7 adoption-note parent link | [Normalizing dates](lessons/2026-12-08-205000-normalizing-historical-dates.md) |
 | 60 | Systematic 1989 printed-book `己`/`乙` confusion caused 8 `cycle-mismatch` dates and all 4 unresolvable Joseon `reign + ganji` dates, alongside 6 unambiguous typesetter year slips and printed 60-year cycle / chronology inversions | [Normalizing dates](lessons/2026-12-08-205000-normalizing-historical-dates.md) |
 | 61 | Resolving `recorded_date` on split bare `reign + ganji` rows triggered `publish/privacy_register.py`'s fail-closed `partial: True` guard on 11 pre-1920 records (`264 → 253` open, 0 newly opened) | [Normalizing dates](lessons/2026-12-08-205000-normalizing-historical-dates.md) |
+| 62 | Colliding Korean myeon/ri names across neighboring counties (`聖壽面`, `花山里`, `南陽`) require parent-qualified aliases and depth-first matching | [Normalizing places](lessons/2026-12-08-224000-normalizing-places-and-burial-dittos.md) |
+| 63 | Burial dittos (`墓右同`, `墓上同`, `墓同原`) require `same_person` expansion to find the relative's burial across appearances and `place_match_source_passage_id` to preserve provenance | [Normalizing places](lessons/2026-12-08-224000-normalizing-places-and-burial-dittos.md) |
+| 64 | Eight university-enrollment abbreviations (`大在`/`서울大在`) and one protected grave-mountain note (`禁養山`) were misclassified under `residence`, alongside scan-verified place OCR/print slips (`서울상제`, `澤陽`, `大阪村茨市`) | [Normalizing places](lessons/2026-12-08-224000-normalizing-places-and-burial-dittos.md) |
 | — | Publishing stage: leak risks found while planning this repository | [Publishing without leaking](lessons/2026-11-27-131423-publishing-without-leaking.md) |
 
 ## All lessons
@@ -248,3 +258,4 @@ Every mistake and challenge documented in the project's records maps to one less
 27. [Identifying the same person across pages](lessons/2026-12-08-185000-identifying-people-across-pages.md) (items 50–53)
 28. [Verifying kinship from chart geometry instead of model guesses](lessons/2026-12-08-200500-verifying-kinship-from-chart-geometry.md) (items 54–57)
 29. [Normalizing historical dates, separating layout splits from source-book typos](lessons/2026-12-08-205000-normalizing-historical-dates.md) (items 58–61)
+30. [Normalizing places, resolving burial dittos, and catching non-place codes](lessons/2026-12-08-224000-normalizing-places-and-burial-dittos.md) (items 62–64)

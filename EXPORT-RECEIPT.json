@@ -1,9 +1,9 @@
 {
-  "source_revision": "c8badc3a134ab3a598a1f3a303a24a5b28498d7e",
-  "exported_at": "2026-12-08T20:50:29+09:00",
-  "manifest_sha256": "62c5773b18c6a194dfc447fb46973ceffa844edd9815e37587b2f298cc9b5796",
+  "source_revision": "2f390c07b0e7b5336dbbac2b03422f148d89b9c1",
+  "exported_at": "2026-12-08T22:52:24+09:00",
+  "manifest_sha256": "29fa55a45f4c354f181cebdf343ececcc615ed41efdc590cd836feb19d1d50b9",
   "stage": 1,
-  "file_count": 61,
+  "file_count": 62,
   "files": [
     {
       "path": "AGENTS.md",
@@ -128,8 +128,8 @@
     {
       "path": "journal/README.md",
       "mode": "edition",
-      "sha256": "b8ec3cb04500ea5a5947e3f17fb481ee82f63ba1250b124592544becceb097bc",
-      "bytes": 42791
+      "sha256": "fac6a42d52f0b13b5816e8e01ef944423377bee22621e9a33acf85f4f67684a0",
+      "bytes": 44916
     },
     {
       "path": "journal/costs-and-models.md",
@@ -310,6 +310,12 @@
       "mode": "edition",
       "sha256": "56baeecf25c289f5b6520fef9440b3b9f045cdb2adfd20e6a15b490a6bcf3bd3",
       "bytes": 10338
+    },
+    {
+      "path": "journal/lessons/2026-12-08-224000-normalizing-places-and-burial-dittos.md",
+      "mode": "edition",
+      "sha256": "4d12317dd96d8685ed3471565ed248443b430aca5750e5d16676e354e284443c",
+      "bytes": 6564
     },
     {
       "path": "research/hojok-samples/imsil-1792-park-seong-hyeop.jpg",
