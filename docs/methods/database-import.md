@@ -122,15 +122,16 @@ python -B -m unittest discover -s database -p 'test_entry_columns.py' -v
 
 Once facts have controlled kinds, every proposed appearance in `people` is checked against the scan and recorded in an append-only ledger (`database/reference/appearance-decisions.json`, applied by `database/appearance_decisions.py`). Applying the ledger adds one column (`people.review_status`: `unreviewed`, `real`, `dropped`, or `merged`) and zero new tables, writes a receipt with before/after SHA-256 hashes, and never deletes rows.
 
-Five decision types cover the review:
+Six decision types cover appearance review and cross-page identity linking:
 
 | Type | What it does |
 |---|---|
 | `appearance` | Marks a `person_id` `real` or `dropped` with a reason and source (`editor`, `editor_rule`, or `assistant`). |
-| `merge` | Marks a duplicate `person_id` `merged` and adds a `same_person` relationship to `into` (with an optional `basis`). |
+| `merge` | Marks a same-spot extraction duplicate `person_id` `merged` and adds a `same_person` relationship to `into` (with an optional `basis`). |
 | `move_fact` | Reassigns a misplaced fact to the person it actually describes (creating a new unnamed or named `editor-*` record if needed, and refreshing `dossiers.jsonl.gz` beside the edition) and updates its `fact_kind`. |
 | `fact_kind` | Overrides one fact's kind after the text rules run (for example, index page numbers misread as `age` or `birth`). |
 | `name_span` | Corrects a name's printed runs by creating a new `ledger-<id>` passage verified against `layout_runs`, leaving any shared passage intact and turning a trimmed wife honorific title into an `honour` fact if none exists. |
+| `identify` | Links two verified `real` appearances of the same historical person across pages via `relationships(relationship_type='same_person')`, keeping both `review_status = 'real'` and refusing conflicting verified 4-digit birth years unless explicitly overridden. |
 
 Lessons from the Lee book ([reviewing person appearances against the scan](../../journal/lessons/2026-12-08-133500-reviewing-appearances-against-the-scan.md)):
 
@@ -141,3 +142,11 @@ Lessons from the Lee book ([reviewing person appearances against the scan](../..
 - **Check wife entries for sliced `<surname>氏` fake parents, all absorbed date characters, omitted `父`, and branch-level naming shifts.** Fixed-grid `配` columns can push a heavenly stem or a leading year numeral (`一`) onto the father-in-law's name regardless of run-index order; and different branch sections inside the same printed book can follow different modern conventions (dropping `氏` in earlier branches, retaining `氏` + given name in later branches), so check both date era and branch section before automating a rule.
 - **Filter non-chart front/back matter and burial dittos, and quarantine genuine ambiguities.** Photo captions, section headings, prose collective nouns, and burial dittos (`父同`, "same burial place as father") are extracted as people unless checked by role. When running multi-batch review, quarantine ambiguous cases onto one consolidated review page (with stratified spot-checks) and run a whole-database SQL invariant audit after the final batch.
 - **Put every fact on the person it describes.** Move misplaced facts first and retire "whose" kinds (`spouse_birth`, `in_law_birth`, etc.) so the privacy register can read `fact_kind = 'birth'` directly — and recheck the privacy register after each batch, since moving wife births and fixing mislabeled death fragments can both open wives and close falsely-open records.
+
+## Identifying people across pages
+
+Once appearances are settled, link repeated appearances of the same person across pages using `identify` decisions (0 new tables, 0 new columns) and verify distinct-person counts via connected components over `relationships(relationship_type='same_person')` (`database/verify_edition.py`). Lessons from the Lee book ([identifying the same person across pages](../../journal/lessons/2026-12-08-185000-identifying-people-across-pages.md)):
+
+- **Parse `見上`/`見下` directly from `layout_runs`.** Fact extraction missed 79 of 214 printed cross-reference runs; joining `layout_runs` via `passage_runs` in one bulk query recovers all of them cleanly.
+- **Anchor `早見表` index matching on `(x, y)` column geometry, never global name lookup.** Shared generation names plus index-vs-chart Hanja variants create silent homonym traps if matched globally; column bottom page numbers (`y > 1550`), parent/child chains, and the `現住所` residence band (`y ≈ 1518–1650`) resolve both index links and front/back-matter prose cleanly while exposing leftover index duplicates and non-people.
+- **Keep `identify` separate from `merge`, and never link unreferenced homonyms.** Only link repeated chart names without a `見上`/`見下` pointer when explicit adoption notes (`系…后` / `生父…`) or lineage prove the same person. Dry-validate every review batch through `appearance_decisions.check()` before generating side-by-side scan review cards, and diff `publish/privacy_register.py` after apply to verify `open` stays unchanged.

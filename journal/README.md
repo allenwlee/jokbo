@@ -13,7 +13,7 @@ All times are Japan Standard Time (JST, UTC+9).
 - The [stage log](#stage-log) below is in date order. Each day links to the lessons that came out of it.
 - Each [lesson](lessons/) follows the same shape: Summary, Impact, How it was noticed, Root cause, Fix, Lesson, Evidence. This is a "blameless" format: it describes what the process allowed to happen, not who made the mistake.
 - [Costs and models](costs-and-models.md) lists every recorded model, provider, cost and timing, and every gap where nothing was recorded.
-- The [coverage table](#coverage-of-the-49-documented-mistakes) maps each of the 49 documented mistakes and challenges to its lesson.
+- The [coverage table](#coverage-of-the-53-documented-mistakes) maps each of the 53 documented mistakes and challenges to its lesson.
 
 The Evidence section of each lesson names the internal records it draws on, such as "the conversion work log" or "the run record for the grouping trial". Those records stay in the project's private repository, because they contain family data. The figures in this journal are copied from them.
 
@@ -122,7 +122,16 @@ On 27 November, planning for this public repository found several ways family da
 - Models and costs: no model API calls; done in coding-assistant sessions.
 - Lesson: [reviewing person appearances against the scan](lessons/2026-12-08-133500-reviewing-appearances-against-the-scan.md).
 
-## Coverage of the 49 documented mistakes
+### 8 December: identifying people across pages
+
+- Extended the append-only ledger (`database/appearance_decisions.py`) with a sixth decision type, `identify`, that writes `relationships(relationship_type='same_person')` while keeping both appearances `review_status = 'real'` and refusing conflicting verified 4-digit birth years (0 new tables, 0 new columns). Added a connected-component identity census (`distinct_real_people`, `same_person_links` by kind, `largest_identity_component`) to `database/verify_edition.py`.
+- Parsed all **214** printed chart `見上`/`見下` runs directly from `layout_runs` (recovering 79 not extracted into `facts.page_reference`) and read the 12-page `早見表` quick-find index (pp. 5–16) using `(x, y)` column geometry, `現住所` residence bands, and bottom chart page numbers (`y > 1550`). Auto-applied **775** exact `editor_rule` links (102 reciprocal `見上`/`見下` pairs + 673 exact `早見表` matches).
+- Presented all **150** remaining proposals — **38** retroactive Step 5 index cleanups caught by column geometry (3 non-people + 35 same-run duplicate extractions), **4** non-exact `見上`/`見下` pairs, **12** printed chart adoption pairs (leaving ~82 unreferenced repeated chart names unlinked as verified homonyms), **70** `早見表` and p. 3 branch-table edge cases (preventing homonym traps and logging 3 surviving index layout typos + 17 printed-book spelling discrepancies), and all **26** front/back-matter links (grave plates, preface, afterword, committee) — plus **20** random spot-checks on one consolidated HTML review page with side-by-side 180-DPI scan crops. The maintainer approved all proposals.
+- **Step 6 complete:** **2,939 `real` appearances** resolved into **2,052 distinct real people** via **887 `identify` links** (`1,106` total `same_person` links including 219 Step 5 merges; largest component = 6 appearances; 18 index rows legitimately unlinked: 17 sibling-branch founders on p. 3 + 1 uncharted index entry). Privacy register `open` stayed unchanged at **264** while undated post-1920 mentions tightened from `unplaceable` to `inferred-restricted` (`139 → 708`).
+- Models and costs: no model API calls; done in a coding-assistant session.
+- Lesson: [identifying the same person across pages](lessons/2026-12-08-185000-identifying-people-across-pages.md).
+
+## Coverage of the 53 documented mistakes
 
 Every mistake and challenge documented in the project's records maps to one lesson. Some lessons cover several items that share a cause.
 
@@ -177,6 +186,10 @@ Every mistake and challenge documented in the project's records maps to one less
 | 47 | Empty-form `chart_subject` rows slipped past an `unnamed`-only scanner, hiding 8 retroactive batch 2 rows, 63 margin labels, and a p. 74 mega-dump record holding 16 facts and 15 links; global SQL audit caught 1 missed batch 2 father-in-law holding a wife's 1868 death and burial | [Reviewing appearances](lessons/2026-12-08-133500-reviewing-appearances-against-the-scan.md) |
 | 48 | Branch-section naming shift starting at p. 69 (121 modern wives printed with `氏` + given name vs. 0 on pp. 17–68); physical-book typesetter date slip (`一十一八年`) and 5 more surviving layout/transcription typos across pp. 1–134 | [Reviewing appearances](lessons/2026-12-08-133500-reviewing-appearances-against-the-scan.md) |
 | 49 | Burial ditto `父同`, fake-parent and clan-seat slices, `alternate_name`-only row, and 8 non-chart non-people (photo caption, preface heading, 6 prose collective nouns) extracted as people; 2 genuinely ambiguous cases quarantined onto one consolidated review page and settled via named `new_person` + `dossiers.jsonl.gz` refresh | [Reviewing appearances](lessons/2026-12-08-133500-reviewing-appearances-against-the-scan.md) |
+| 50 | 79 of 214 printed `見上`/`見下` chart cross-reference runs were missing from `facts(fact_kind='page_reference')`, plus 4 non-exact pairs (courtesy name stored, `ko`-tagged Hangul/Hanja, printed-book Hanja mismatch, and off-by-1 page pointer) | [Identifying across pages](lessons/2026-12-08-185000-identifying-people-across-pages.md) |
+| 51 | Global Hanja name matching on the `早見表` index would silently merge homonyms across branches; `(x, y)` column geometry prevented homonym traps, exposed 38 leftover Step 5 index bugs (3 non-people + 35 same-run duplicates), and surfaced 3 index layout typos + 17 printed-book index-vs-chart spelling variants | [Identifying across pages](lessons/2026-12-08-185000-identifying-people-across-pages.md) |
+| 52 | ~82 unreferenced repeated chart names are distinct homonyms (including two men sharing name and birth year, born 11 days apart) vs. 12 proven adoption pairs; front/back-matter homonyms required `早見表`'s `現住所` residence band to disambiguate | [Identifying across pages](lessons/2026-12-08-185000-identifying-people-across-pages.md) |
+| 53 | Per-person queries against the unindexed `dossier_entries` view stalled on 3,000-row loops; dry-running `appearance_decisions.check()` before HTML generation caught a Hangul-only `model-*` ID mismatch before review | [Identifying across pages](lessons/2026-12-08-185000-identifying-people-across-pages.md) |
 | — | Publishing stage: leak risks found while planning this repository | [Publishing without leaking](lessons/2026-11-27-131423-publishing-without-leaking.md) |
 
 ## All lessons
@@ -207,3 +220,4 @@ Every mistake and challenge documented in the project's records maps to one less
 24. [Years lose their leading 一](lessons/2026-11-28-221257-years-lose-their-leading-one.md) (item 36)
 25. [A model's label is not a kind](lessons/2026-12-07-195057-a-label-is-not-a-kind.md) (items 37, 38, 39)
 26. [Reviewing person appearances against the scan](lessons/2026-12-08-133500-reviewing-appearances-against-the-scan.md) (items 40–49)
+27. [Identifying the same person across pages](lessons/2026-12-08-185000-identifying-people-across-pages.md) (items 50–53)

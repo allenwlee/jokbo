@@ -1,9 +1,9 @@
 {
-  "source_revision": "ba5dcb8258fa5c6cec2c66323415b3611ccfd5f1",
-  "exported_at": "2026-12-08T17:50:43+09:00",
-  "manifest_sha256": "bc636dfefef35b0e1a84417c627130aa270780afa20efd427adb2972c152543b",
+  "source_revision": "fa9215834821ac5ea9d19e1be12f087809f7a4ca",
+  "exported_at": "2026-12-08T18:56:22+09:00",
+  "manifest_sha256": "4eaa67bfba44e4d68444c4c7adbb02138cc563fff7580085cb41a744ac877a43",
   "stage": 1,
-  "file_count": 58,
+  "file_count": 59,
   "files": [
     {
       "path": "AGENTS.md",
@@ -14,8 +14,8 @@
     {
       "path": "CONCEPTS.md",
       "mode": "copy",
-      "sha256": "9a385c285454872ea784947f919cf8a1478e9d16cb9f599870a0b4393190e40b",
-      "bytes": 2630
+      "sha256": "98038c679af6286ba928eb784a2cc96848a453e2204a40b22a04ab42f6e0ee4f",
+      "bytes": 2793
     },
     {
       "path": "LICENSE",
@@ -68,8 +68,8 @@
     {
       "path": "docs/methods/database-import.md",
       "mode": "edition",
-      "sha256": "8028083e1fbc40999389f4c167ff14e1d0311a025ebbe0c5e2389368a38c294f",
-      "bytes": 14142
+      "sha256": "7b1395284b0cb55783d73401dc466c6a1ec93617a338acb0243addb37e2e37c5",
+      "bytes": 16049
     },
     {
       "path": "docs/methods/editorial-review.md",
@@ -128,8 +128,8 @@
     {
       "path": "journal/README.md",
       "mode": "edition",
-      "sha256": "534462dfd037655762dab8d61f519e0a279d631fb54052d53e391a936c47c900",
-      "bytes": 31186
+      "sha256": "fc45b16e605941285052a221f4bc0f01e2538cc2e9ca14cc1dad2e3f6c9e1e4f",
+      "bytes": 35087
     },
     {
       "path": "journal/costs-and-models.md",
@@ -292,6 +292,12 @@
       "mode": "edition",
       "sha256": "c9045a3bfb852fe5020974d9549e4abf84e144cc27b96500bb8e980579c1f05b",
       "bytes": 24662
+    },
+    {
+      "path": "journal/lessons/2026-12-08-185000-identifying-people-across-pages.md",
+      "mode": "edition",
+      "sha256": "2261986f73a77b125320687d4fc237e3c42069c52e8df9ca695272a4d43e3946",
+      "bytes": 10968
     },
     {
       "path": "research/hojok-samples/imsil-1792-park-seong-hyeop.jpg",
