@@ -1,9 +1,9 @@
 {
-  "source_revision": "2f390c07b0e7b5336dbbac2b03422f148d89b9c1",
-  "exported_at": "2026-12-08T22:52:24+09:00",
-  "manifest_sha256": "29fa55a45f4c354f181cebdf343ececcc615ed41efdc590cd836feb19d1d50b9",
+  "source_revision": "01cc4aa31934e53aedbc1893123c39d154174ccf",
+  "exported_at": "2026-12-09T20:58:10+09:00",
+  "manifest_sha256": "effbe13ea1465f59a217299bec488fb285867207079657b5cefd6dad7bc7f159",
   "stage": 1,
-  "file_count": 62,
+  "file_count": 63,
   "files": [
     {
       "path": "AGENTS.md",
@@ -128,8 +128,8 @@
     {
       "path": "journal/README.md",
       "mode": "edition",
-      "sha256": "fac6a42d52f0b13b5816e8e01ef944423377bee22621e9a33acf85f4f67684a0",
-      "bytes": 44916
+      "sha256": "09ae8d53a1b0fde09e2217f8eed36c464978aff1c3a29a37726c26d4da89a336",
+      "bytes": 45108
     },
     {
       "path": "journal/costs-and-models.md",
@@ -316,6 +316,12 @@
       "mode": "edition",
       "sha256": "4d12317dd96d8685ed3471565ed248443b430aca5750e5d16676e354e284443c",
       "bytes": 6564
+    },
+    {
+      "path": "journal/lessons/2026-12-09-205500-cleaning-romanizing-translating-and-inferring.md",
+      "mode": "edition",
+      "sha256": "34e92a727ce7a9b02897d513b4823e58a87c22b56131f37be6b04808d1b0aeb1",
+      "bytes": 6789
     },
     {
       "path": "research/hojok-samples/imsil-1792-park-seong-hyeop.jpg",

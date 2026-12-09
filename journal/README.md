@@ -259,3 +259,4 @@ Every mistake and challenge documented in the project's records maps to one less
 28. [Verifying kinship from chart geometry instead of model guesses](lessons/2026-12-08-200500-verifying-kinship-from-chart-geometry.md) (items 54–57)
 29. [Normalizing historical dates, separating layout splits from source-book typos](lessons/2026-12-08-205000-normalizing-historical-dates.md) (items 58–61)
 30. [Normalizing places, resolving burial dittos, and catching non-place codes](lessons/2026-12-08-224000-normalizing-places-and-burial-dittos.md) (items 62–64)
+31. [Cleaning, romanizing, translating, and inferring book-intended genealogy without column bloat](lessons/2026-12-09-205500-cleaning-romanizing-translating-and-inferring.md) (items 65–68)
