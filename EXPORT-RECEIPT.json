@@ -1,9 +1,9 @@
 {
-  "source_revision": "01cc4aa31934e53aedbc1893123c39d154174ccf",
-  "exported_at": "2026-12-09T20:58:10+09:00",
-  "manifest_sha256": "effbe13ea1465f59a217299bec488fb285867207079657b5cefd6dad7bc7f159",
+  "source_revision": "ebf22cd5d1f87f4118f9cc9623f6a02f8c3e8886",
+  "exported_at": "2026-12-10T14:00:27+09:00",
+  "manifest_sha256": "ecfa99eb1dbcd922c7085e630808b478efb6fa5373ca77ffb2f768696ddecb90",
   "stage": 1,
-  "file_count": 63,
+  "file_count": 65,
   "files": [
     {
       "path": "AGENTS.md",
@@ -36,6 +36,12 @@
       "bytes": 14469
     },
     {
+      "path": "database/audit_authenticity.py",
+      "mode": "copy",
+      "sha256": "443610b85c74ba747b7c77e8650953516e5a727f093f6c5b3717c136e2f7b179",
+      "bytes": 13620
+    },
+    {
       "path": "database/claim_dates.py",
       "mode": "copy",
       "sha256": "6002a1b9f6fc5163a16d1ef994ef587d3aeca1078bed7da89cc73d2e9e59f393",
@@ -46,6 +52,12 @@
       "mode": "copy",
       "sha256": "b3b41a046d6efe3e8ff710733e305e61456c283161ffb28daa9c26b4c675ea2a",
       "bytes": 2859
+    },
+    {
+      "path": "database/test_authenticity.py",
+      "mode": "copy",
+      "sha256": "db1bbd69ff47164137bb56fb57ecbfab3cd15ce056c180486632c65b39b457a1",
+      "bytes": 2438
     },
     {
       "path": "database/test_claim_dates.py",
