@@ -34,3 +34,12 @@ The one packaged build of the database that readers and the public export rely o
 
 ### Appearance review ledger
 An append-only JSON file of reviewed decisions (`appearance`, `merge`, `move_fact`, `fact_kind`, `name_span`, `identify`, `relationship`, `reject_relationship`) that classifies proposed person appearances as `real`, `dropped`, or `merged` in `people.review_status`, links distinct `real` appearances of the same person across pages via `same_person` without changing `review_status`, confirms or adds verified kinship links with rule provenance, and marks wrong model proposals `rejected` without deleting rows. Each decision records its date, reason, and source (`editor`, `editor_rule`, or `assistant`). Applying the ledger never deletes rows and never mutates shared `source_passages`; name fixes create a new ledger-owned passage verified against the printed layout runs.
+
+### Jeojok
+South Korea's closed pre-2008 household family register (`제적등본`, spanning roughly 1909–2007), legally restricted to lineal relatives rather than general public or third-party lookup.
+
+### Sajo
+The four-ancestor block (`사조`, 四祖) recorded in Joseon examination rosters (*bangmok*) and household documents — naming a person's father, paternal grandfather, paternal great-grandfather, and maternal grandfather — which allows one verified record to anchor four consecutive generations.
+
+### Lineage Proof Scorecard
+The project's graded sliding-scale depth summary for Step 9, reporting unbroken lineage depth backward from Generation 32 separately from earlier anchored segments across Gold (independent government/archival), Silver (independent non-clan corroboration), and Bronze (earlier clan print edition) evidence tiers.

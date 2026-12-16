@@ -1,9 +1,9 @@
 {
-  "source_revision": "ebf22cd5d1f87f4118f9cc9623f6a02f8c3e8886",
-  "exported_at": "2026-12-10T14:00:27+09:00",
-  "manifest_sha256": "ecfa99eb1dbcd922c7085e630808b478efb6fa5373ca77ffb2f768696ddecb90",
+  "source_revision": "bf91366b6ae8192c79d522fc109b30303eb52351",
+  "exported_at": "2026-12-16T15:16:52+09:00",
+  "manifest_sha256": "05f5098eac199b380160391982da0993098e1b915aab570c6960ac09fd4ec6e7",
   "stage": 1,
-  "file_count": 65,
+  "file_count": 66,
   "files": [
     {
       "path": "AGENTS.md",
@@ -14,8 +14,8 @@
     {
       "path": "CONCEPTS.md",
       "mode": "copy",
-      "sha256": "3ffb1b8afc4606cec07f48c321f05b84b7029a044b36edddef01524f4ad50caf",
-      "bytes": 2922
+      "sha256": "a31a7c30f5766d6fc1620ba10e2ca18bb655e3bf79bae750343eff1a81f02925",
+      "bytes": 3778
     },
     {
       "path": "LICENSE",
@@ -409,6 +409,12 @@
       "mode": "copy",
       "sha256": "1fedd538a3f7f84d15721fd386941b5fad3af78f44d03bb2764e618623f7081f",
       "bytes": 714
+    },
+    {
+      "path": "translation/english-edition/PRINTING-HARDCOVER-GUIDE.md",
+      "mode": "copy",
+      "sha256": "33786a9dcedf834558307ec47c9ce77561a1cc4335f79f469488009c62f32a5d",
+      "bytes": 7859
     }
   ]
 }
