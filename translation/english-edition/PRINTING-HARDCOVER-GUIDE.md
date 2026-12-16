@@ -69,6 +69,7 @@ First Name,Last Name,Address Line 1,Address Line 2,Address Line 3,City,State,Zip
 ```
 
 Practical formatting gotchas verified against Mixam’s importer:
+- **Where split shipping lives in Mixam’s UI:** Create a free pending (unpaid) order first (`Add to Cart` → `Continue`), then open the **`Details`** tab (not Checkout). After saving your billing address and 1st delivery address, reduce the copy count on the 1st address so unallocated copies remain, then click **`Add another delivery address`** to add additional destinations (up to 20 directly in `Details`).
 - **Strip the trailing newline at EOF:** Mixam’s CSV parser flags a trailing `\n` at the end of the file as an invalid empty row at the bottom. Use plain Unix `\n` between rows and end the file immediately after the final character of the last row.
 - **US domestic addresses only in US split-ship:** Keep all rows `Country = US` (route overseas copies to a US recipient address or assign extra quantity to one US address).
 - **Clean street suffixes:** Avoid trailing periods on street abbreviations (e.g., `Ave` rather than `Ave.`).

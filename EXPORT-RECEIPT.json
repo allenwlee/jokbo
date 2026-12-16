@@ -1,6 +1,6 @@
 {
-  "source_revision": "bf91366b6ae8192c79d522fc109b30303eb52351",
-  "exported_at": "2026-12-16T15:16:52+09:00",
+  "source_revision": "e0fe97383a2a88e746f919d8cf1d6b81d9f839e0",
+  "exported_at": "2026-12-16T16:21:10+09:00",
   "manifest_sha256": "05f5098eac199b380160391982da0993098e1b915aab570c6960ac09fd4ec6e7",
   "stage": 1,
   "file_count": 66,
@@ -413,8 +413,8 @@
     {
       "path": "translation/english-edition/PRINTING-HARDCOVER-GUIDE.md",
       "mode": "copy",
-      "sha256": "33786a9dcedf834558307ec47c9ce77561a1cc4335f79f469488009c62f32a5d",
-      "bytes": 7859
+      "sha256": "a2507c04f929d49112cdf886982699ec03ba01a08418216f69ed1e1874e10c30",
+      "bytes": 8274
     }
   ]
 }
