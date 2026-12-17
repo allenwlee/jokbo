@@ -1,9 +1,9 @@
 {
-  "source_revision": "2597b675db4e47554ab9daa065f9c32d56a821fd",
-  "exported_at": "2026-12-17T12:47:28+09:00",
-  "manifest_sha256": "a7beabf9f0b7c50222040685eef8eec415181fc6bf4a8dc444277db33dfb8195",
+  "source_revision": "a8968bf2b5da4defae391b9eefd7e3ad314a4732",
+  "exported_at": "2026-12-17T18:53:11+09:00",
+  "manifest_sha256": "5a0bf1de7486110a4419dced9f0c4cfcd2d745692befdbf869e38fe4f82088e9",
   "stage": 1,
-  "file_count": 71,
+  "file_count": 72,
   "files": [
     {
       "path": "AGENTS.md",
@@ -74,8 +74,8 @@
     {
       "path": "docs/methods/bilingual-voice-cloning.md",
       "mode": "edition",
-      "sha256": "bfd08987cefcdf08dc644a168a1b1e5ccaaaa144aecf55839cbc10930701f9ec",
-      "bytes": 7929
+      "sha256": "b40da01dfa6146195146ba2f0bbf02387a495fe7a07a065d46c5e3018e5ffc66",
+      "bytes": 12385
     },
     {
       "path": "docs/methods/book-config.md",
@@ -431,14 +431,20 @@
     {
       "path": "voice-clone/01_train_qwen3_tts_colab.ipynb",
       "mode": "edition",
-      "sha256": "b3fb887b911aa7d81235d28e3a014126ee8d3988582b8434558408cd3cc2d2c9",
-      "bytes": 25745
+      "sha256": "162a7d8fae508bba28462f037577d17dace71f53b27f582e13328a9cdbc072f8",
+      "bytes": 26234
+    },
+    {
+      "path": "voice-clone/01_train_qwen3_tts_v2_colab.ipynb",
+      "mode": "edition",
+      "sha256": "adbe5c3a6b2bae73eca5766310b86f43742a7c89f4d58f26998dc7c2814bc971",
+      "bytes": 22691
     },
     {
       "path": "voice-clone/02_train_rvc_v2_colab.ipynb",
       "mode": "edition",
-      "sha256": "e5e2195aace931a9fa195b02a3eb474115513bd64b10bd82737e21f83d5b3fa2",
-      "bytes": 18029
+      "sha256": "819f539ebdcacd51f07e682f8504d70bcff5bdfbf2bb20efe78fc53628e8d8c8",
+      "bytes": 18285
     },
     {
       "path": "voice-clone/slice_voice_dataset.py",
