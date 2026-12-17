@@ -1,9 +1,9 @@
 {
-  "source_revision": "e0fe97383a2a88e746f919d8cf1d6b81d9f839e0",
-  "exported_at": "2026-12-16T16:21:10+09:00",
-  "manifest_sha256": "05f5098eac199b380160391982da0993098e1b915aab570c6960ac09fd4ec6e7",
+  "source_revision": "2597b675db4e47554ab9daa065f9c32d56a821fd",
+  "exported_at": "2026-12-17T12:47:28+09:00",
+  "manifest_sha256": "a7beabf9f0b7c50222040685eef8eec415181fc6bf4a8dc444277db33dfb8195",
   "stage": 1,
-  "file_count": 66,
+  "file_count": 71,
   "files": [
     {
       "path": "AGENTS.md",
@@ -72,6 +72,12 @@
       "bytes": 3402
     },
     {
+      "path": "docs/methods/bilingual-voice-cloning.md",
+      "mode": "edition",
+      "sha256": "bfd08987cefcdf08dc644a168a1b1e5ccaaaa144aecf55839cbc10930701f9ec",
+      "bytes": 7929
+    },
+    {
       "path": "docs/methods/book-config.md",
       "mode": "edition",
       "sha256": "bf20616aab22916672ab74815c4c9c478976b9cece19708331e00e0de2bcfbf4",
@@ -106,6 +112,12 @@
       "mode": "edition",
       "sha256": "09e6c4cd496a8e505e1d0d5686691ed575dc8081647dfb8add4d46be884682c6",
       "bytes": 5819
+    },
+    {
+      "path": "docs/methods/living-web-edition.md",
+      "mode": "edition",
+      "sha256": "24f4161e5ffde63632d8b267c0a558e319c7dcc56260649e125ac3ef5bc079e6",
+      "bytes": 5034
     },
     {
       "path": "docs/methods/rendering-and-fonts.md",
@@ -415,6 +427,24 @@
       "mode": "copy",
       "sha256": "a2507c04f929d49112cdf886982699ec03ba01a08418216f69ed1e1874e10c30",
       "bytes": 8274
+    },
+    {
+      "path": "voice-clone/01_train_qwen3_tts_colab.ipynb",
+      "mode": "edition",
+      "sha256": "b3fb887b911aa7d81235d28e3a014126ee8d3988582b8434558408cd3cc2d2c9",
+      "bytes": 25745
+    },
+    {
+      "path": "voice-clone/02_train_rvc_v2_colab.ipynb",
+      "mode": "edition",
+      "sha256": "e5e2195aace931a9fa195b02a3eb474115513bd64b10bd82737e21f83d5b3fa2",
+      "bytes": 18029
+    },
+    {
+      "path": "voice-clone/slice_voice_dataset.py",
+      "mode": "copy",
+      "sha256": "0d93bf159886e6da96cd243aadd699c5e2885d9e56804cf5dd5ccd8949d06548",
+      "bytes": 11385
     }
   ]
 }
